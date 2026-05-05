@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Glassmorphic Calculator</title>
+    <meta name="description" content="A visually striking, modern calculator application">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-elements">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <main class="calculator-container">
+        <div class="calculator">
+            <div class="display">
+                <div class="previous-operand" id="previous-operand"></div>
+                <div class="current-operand" id="current-operand">0</div>
+            </div>
+            
+            <div class="keypad">
+                <!-- Row 1 -->
+                <button class="key action-key" data-action="clear">AC</button>
+                <button class="key action-key" data-action="delete">DEL</button>
+                <button class="key action-key" data-action="percent">%</button>
+                <button class="key operator-key" data-action="divide">÷</button>
+                
+                <!-- Row 2 -->
+                <button class="key number-key" data-number="7">7</button>
+                <button class="key number-key" data-number="8">8</button>
+                <button class="key number-key" data-number="9">9</button>
+                <button class="key operator-key" data-action="multiply">×</button>
+                
+                <!-- Row 3 -->
+                <button class="key number-key" data-number="4">4</button>
+                <button class="key number-key" data-number="5">5</button>
+                <button class="key number-key" data-number="6">6</button>
+                <button class="key operator-key" data-action="subtract">−</button>
+                
+                <!-- Row 4 -->
+                <button class="key number-key" data-number="1">1</button>
+                <button class="key number-key" data-number="2">2</button>
+                <button class="key number-key" data-number="3">3</button>
+                <button class="key operator-key" data-action="add">+</button>
+                
+                <!-- Row 5 -->
+                <button class="key number-key span-two" data-number="0">0</button>
+                <button class="key number-key" data-number=".">.</button>
+                <button class="key equals-key" data-action="calculate">=</button>
+            </div>
+        </div>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>
