@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Premium Glassmorphic Calculator</title>
-    <meta name="description" content="A visually striking, modern calculator application">
+    <title>ProCalc by Vishal Mohite</title>
+    <meta name="description" content="Advanced Scientific & Financial Calculator by Vishal Mohite">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -16,45 +16,131 @@
         <div class="blob blob-2"></div>
     </div>
 
-    <main class="calculator-container">
-        <div class="calculator">
-            <div class="display">
-                <div class="previous-operand" id="previous-operand"></div>
-                <div class="current-operand" id="current-operand">0</div>
+    <main class="app-wrapper">
+        <div class="app-layout">
+            <!-- Left Panel: History -->
+            <aside class="side-panel">
+                <div class="panel-section history-section">
+                    <h3>🕒 Recent History</h3>
+                    <ul id="history-list" class="history-list">
+                        <li class="empty-history">No calculations yet</li>
+                    </ul>
+                </div>
+            </aside>
+
+            <!-- Center: Calculator -->
+            <div class="calculator-container">
+            <div class="calculator">
+                <!-- Premium Branding Tag -->
+                <div class="brand-tag">
+                    <div class="brand-info">
+                        <span class="brand-name">PROCALC</span>
+                        <span class="developer-name">Designed & Developed by Vishal Mohite</span>
+                    </div>
+                    <div class="header-actions">
+                        <button id="theme-btn" class="theme-btn" title="Toggle Theme">☀️</button>
+                        <button id="mobile-menu-btn" class="gear-btn" title="Menu">⚙️</button>
+                    </div>
+                </div>
+
+                <!-- Memory Indicators -->
+                <div class="memory-indicators" id="memory-indicators">
+                    <div class="flags-container">
+                        <span id="mem-flag" class="hidden">M</span>
+                        <span id="gt-flag" class="hidden">GT</span>
+                    </div>
+                    <button id="toggle-sci-btn" class="toggle-sci-btn hidden-desktop" title="Toggle Scientific Keys">
+                        <span class="icon">⧉</span> <span class="text">Sci</span>
+                    </button>
+                </div>
+                
+                <div class="display">
+                    <div class="previous-operand" id="previous-operand"></div>
+                    <div class="current-operand" id="current-operand">0</div>
+                </div>
+                
+                <div class="keypad-container">
+                    <!-- Left Panel: Scientific & CA -->
+                    <div class="keypad-left">
+                        <button class="key memory-key" data-action="mc">MC</button>
+                        <button class="key memory-key" data-action="mr">MR</button>
+                        <button class="key memory-key gt-key" data-action="gt">GT</button>
+                        
+                        <button class="key memory-key" data-action="m-plus">M+</button>
+                        <button class="key memory-key" data-action="m-minus">M-</button>
+                        <button class="key sci-key" data-action="sign">+/-</button>
+
+                        <button class="key sci-key" data-action="sin">sin</button>
+                        <button class="key sci-key" data-action="cos">cos</button>
+                        <button class="key sci-key" data-action="tan">tan</button>
+
+                        <button class="key sci-key" data-action="square">x²</button>
+                        <button class="key sci-key" data-action="sqrt">√</button>
+                        <button class="key sci-key" data-action="log">log</button>
+
+                        <button class="key sci-key" data-action="open-paren">(</button>
+                        <button class="key sci-key" data-action="close-paren">)</button>
+                        <button class="key sci-key" data-action="pi">π</button>
+                    </div>
+
+                    <!-- Right Panel: Numpad & Math -->
+                    <div class="keypad-right">
+                        <button class="key action-key" data-action="clear">AC</button>
+                        <button class="key action-key" data-action="delete">DEL</button>
+                        <button class="key action-key" data-action="percent">%</button>
+                        <button class="key operator-key" data-action="divide">÷</button>
+
+                        <button class="key number-key" data-number="7">7</button>
+                        <button class="key number-key" data-number="8">8</button>
+                        <button class="key number-key" data-number="9">9</button>
+                        <button class="key operator-key" data-action="multiply">×</button>
+
+                        <button class="key number-key" data-number="4">4</button>
+                        <button class="key number-key" data-number="5">5</button>
+                        <button class="key number-key" data-number="6">6</button>
+                        <button class="key operator-key" data-action="subtract">−</button>
+
+                        <button class="key number-key" data-number="1">1</button>
+                        <button class="key number-key" data-number="2">2</button>
+                        <button class="key number-key" data-number="3">3</button>
+                        <button class="key operator-key" data-action="add">+</button>
+
+                        <button class="key number-key" data-number="0">0</button>
+                        <button class="key number-key" data-number="00">00</button>
+                        <button class="key number-key" data-number=".">.</button>
+                        <button class="key equals-key" data-action="calculate">=</button>
+                    </div>
+                </div>
+            </div>
             </div>
             
-            <div class="keypad">
-                <!-- Row 1 -->
-                <button class="key action-key" data-action="clear">AC</button>
-                <button class="key action-key" data-action="delete">DEL</button>
-                <button class="key action-key" data-action="percent">%</button>
-                <button class="key operator-key" data-action="divide">÷</button>
-                
-                <!-- Row 2 -->
-                <button class="key number-key" data-number="7">7</button>
-                <button class="key number-key" data-number="8">8</button>
-                <button class="key number-key" data-number="9">9</button>
-                <button class="key operator-key" data-action="multiply">×</button>
-                
-                <!-- Row 3 -->
-                <button class="key number-key" data-number="4">4</button>
-                <button class="key number-key" data-number="5">5</button>
-                <button class="key number-key" data-number="6">6</button>
-                <button class="key operator-key" data-action="subtract">−</button>
-                
-                <!-- Row 4 -->
-                <button class="key number-key" data-number="1">1</button>
-                <button class="key number-key" data-number="2">2</button>
-                <button class="key number-key" data-number="3">3</button>
-                <button class="key operator-key" data-action="add">+</button>
-                
-                <!-- Row 5 -->
-                <button class="key number-key span-two" data-number="0">0</button>
-                <button class="key number-key" data-number=".">.</button>
-                <button class="key equals-key" data-action="calculate">=</button>
-            </div>
+            <!-- Right Panel: Engineering Constants -->
+            <aside class="side-panel">
+                <div class="panel-section tips-section">
+                    <h3>📐 Engineering Constants</h3>
+                    <ul class="tips-list">
+                        <li><strong>π</strong> (Pi - Circle ratio) <br><span>3.14159265...</span></li>
+                        <li><strong>e</strong> (Euler's Number) <br><span>2.71828182...</span></li>
+                        <li><strong>φ</strong> (Golden Ratio) <br><span>1.61803398...</span></li>
+                        <li><strong>c</strong> (Speed of light) <br><span>299,792,458 m/s</span></li>
+                        <li><strong>g</strong> (Standard gravity) <br><span>9.80665 m/s²</span></li>
+                        <li><strong>Ohm's Law</strong> (Voltage) <br><span>V = I × R</span></li>
+                    </ul>
+                </div>
+            </aside>
         </div>
     </main>
+
+    <!-- Mobile Menu Modal -->
+    <div id="mobile-menu-modal" class="mobile-modal hidden">
+        <div class="modal-glass">
+            <button id="close-menu-btn" class="modal-close">&times;</button>
+            <div class="modal-content" id="modal-content">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+    </div>
+
     <script src="script.js"></script>
 </body>
 </html>
